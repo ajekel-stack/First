@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buchloe – Was kann man hier erleben?</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f1eb;
+      color: #2c2c2c;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a6b3a 0%, #2d9e5f 100%);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #1a6b3a;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .card-header {
+      padding: 1.25rem 1.25rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .card-header h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 0 1.25rem 1.25rem;
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: #555;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      background: #e8f5ee;
+      color: #1a6b3a;
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .highlight-bar {
+      background: linear-gradient(135deg, #1a6b3a, #2d9e5f);
+      color: white;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .highlight-bar .hb-text { flex: 1; min-width: 200px; }
+    .highlight-bar h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .highlight-bar p { opacity: 0.9; font-size: 0.95rem; }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.8rem; opacity: 0.85; }
+
+    .tip-box {
+      background: #fff8e1;
+      border-left: 4px solid #f0b429;
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .tip-box strong { color: #b7860a; }
+    .tip-box p { font-size: 0.92rem; color: #555; margin-top: 0.3rem; }
+
+    .nearby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .nearby-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .nearby-card .nc-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .nearby-card h4 { font-size: 0.95rem; font-weight: 600; }
+    .nearby-card p { font-size: 0.82rem; color: #666; margin-top: 0.2rem; }
+    .nearby-card .dist { font-size: 0.75rem; color: #1a6b3a; font-weight: 600; margin-top: 0.3rem; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #2c2c2c;
+      color: #aaa;
+      font-size: 0.82rem;
+    }
+
+    footer span { color: #2d9e5f; }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      .stats { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Buchloe</h1>
+  <p>Entdecke die Stadt im Herzen des Allgäus</p>
+  <span class="badge">Ostallgäu · Bayern · Deutschland</span>
+</header>
+
+<main>
+
+  <!-- Highlight Bar -->
+  <div class="highlight-bar">
+    <div class="hb-text">
+      <h2>Buchloe – Mehr als nur Durchfahrtsort</h2>
+      <p>Die charmante Kleinstadt an der Wertach bietet Natur, Geschichte, Kultur und entspanntes Allgäu-Feeling – ideal als Ausgangspunkt für die gesamte Region.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">~12.000</div><div class="lbl">Einwohner</div></div>
+      <div class="stat"><div class="num">660 m</div><div class="lbl">Höhe ü. NN</div></div>
+      <div class="stat"><div class="num">~50 km</div><div class="lbl">bis Neuschwanstein</div></div>
+    </div>
+  </div>
+
+  <!-- Natur & Outdoor -->
+  <p class="section-label">Natur &amp; Outdoor</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🚶</span>
+        <h3>Wertachtal-Wanderweg</h3>
+      </div>
+      <div class="card-body">
+        <p>Entlang der Wertach führen idyllische Wander- und Spazierwege durch Au-Landschaften, Wiesen und Wälder – perfekt für einen entspannten Ausflug in die Natur.</p>
+        <div class="tag-list">
+          <span class="tag">Wandern</span>
+          <span class="tag">Familie</span>
+          <span class="tag">Kostenlos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🚴</span>
+        <h3>Radfahren im Allgäu</h3>
+      </div>
+      <div class="card-body">
+        <p>Buchloe liegt an mehreren regionalen Radrouten. Der Allgäu-Radweg und der Wertachtal-Radweg bieten tolle Strecken durch sanfte Hügel und Dörfer.</p>
+        <div class="tag-list">
+          <span class="tag">Radfahren</span>
+          <span class="tag">Radwege</span>
+          <span class="tag">Allgäu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🎣</span>
+        <h3>Angeln an der Wertach</h3>
+      </div>
+      <div class="card-body">
+        <p>Die Wertach ist ein beliebtes Angelgewässer in der Region. Mit entsprechender Erlaubnis lässt sich hier nach Forellen und anderen Fischen angeln.</p>
+        <div class="tag-list">
+          <span class="tag">Angeln</span>
+          <span class="tag">Natur</span>
+          <span class="tag">Entspannung</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">⛷️</span>
+        <h3>Wintersport in der Nähe</h3>
+      </div>
+      <div class="card-body">
+        <p>Im Winter ist Buchloe ein guter Ausgangspunkt für Skigebiete wie Nesselwang, Füssen oder das Zugspitzgebiet – alle in unter einer Stunde erreichbar.</p>
+        <div class="tag-list">
+          <span class="tag">Skifahren</span>
+          <span class="tag">Winter</span>
+          <span class="tag">Allgäu</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sehenswürdigkeiten -->
+  <p class="section-label">Sehenswürdigkeiten</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">⛪</span>
+        <h3>Stadtpfarrkirche St. Johannes</h3>
+      </div>
+      <div class="card-body">
+        <p>Das markante Wahrzeichen Buchloer Stadtbild. Die katholische Stadtpfarrkirche St. Johannes Baptist beeindruckt mit ihrer Architektur und ihrem historischen Innenraum.</p>
+        <div class="tag-list">
+          <span class="tag">Kirche</span>
+          <span class="tag">Geschichte</span>
+          <span class="tag">Architektur</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🏛️</span>
+        <h3>Historisches Stadtbild</h3>
+      </div>
+      <div class="card-body">
+        <p>Ein Spaziergang durch die Altstadt von Buchloe lohnt sich: historische Gebäude, der Marktplatz und das Rathaus erzählen von der über 700-jährigen Geschichte der Stadt.</p>
+        <div class="tag-list">
+          <span class="tag">Altstadt</span>
+          <span class="tag">Geschichte</span>
+          <span class="tag">Spaziergang</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🛤️</span>
+        <h3>Eisenbahnknoten Buchloe</h3>
+      </div>
+      <div class="card-body">
+        <p>Buchloe ist ein bedeutender Eisenbahnknotenpunkt in Bayern. Eisenbahnfans kommen am historisch wichtigen Bahnhof auf ihre Kosten – Startpunkt vieler Allgäu-Züge.</p>
+        <div class="tag-list">
+          <span class="tag">Eisenbahn</span>
+          <span class="tag">Geschichte</span>
+          <span class="tag">Technik</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Freizeit & Kultur -->
+  <p class="section-label">Freizeit &amp; Kultur</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🏊</span>
+        <h3>Freibad Buchloe</h3>
+      </div>
+      <div class="card-body">
+        <p>Das beliebte Freibad bietet Erfrischung im Sommer – mit Schwimmbecken, Liegewiesen und einem Angebot für Kinder und Erwachsene.</p>
+        <div class="tag-list">
+          <span class="tag">Schwimmen</span>
+          <span class="tag">Sommer</span>
+          <span class="tag">Familie</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">⚽</span>
+        <h3>Sport &amp; Vereine</h3>
+      </div>
+      <div class="card-body">
+        <p>Buchloe hat eine lebendige Vereinskultur. Von Fußball über Tennis bis Schießsport – für aktive Besucher gibt es zahlreiche Möglichkeiten, mitzumachen oder zuzuschauen.</p>
+        <div class="tag-list">
+          <span class="tag">Sport</span>
+          <span class="tag">Fußball</span>
+          <span class="tag">Tennis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🎪</span>
+        <h3>Märkte &amp; Feste</h3>
+      </div>
+      <div class="card-body">
+        <p>Regelmäßige Wochen- und Jahrmärkte sowie lokale Feste und das Stadtfest machen Buchloe zu einem lebendigen Ort. Der Christkindlmarkt ist besonders beliebt.</p>
+        <div class="tag-list">
+          <span class="tag">Markt</span>
+          <span class="tag">Feste</span>
+          <span class="tag">Weihnachten</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🍺</span>
+        <h3>Bayerische Gastronomie</h3>
+      </div>
+      <div class="card-body">
+        <p>Deftige bayerische Küche, Allgäuer Käsespezialitäten und regionale Biere – die Gaststätten und Wirtshäuser in Buchloe bieten echtes Allgäu-Feeling.</p>
+        <div class="tag-list">
+          <span class="tag">Essen</span>
+          <span class="tag">Bayern</span>
+          <span class="tag">Allgäu</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tipp-Box -->
+  <div class="tip-box">
+    <strong>Tipp: Buchloe als Ausgangspunkt nutzen</strong>
+    <p>Buchloe liegt verkehrsgünstig an der Bahnstrecke München–Lindau und der A96. Von hier aus lassen sich die bekanntesten Sehenswürdigkeiten des Allgäus bequem per Zug oder Auto erreichen – ideal für einen Tagesausflug.</p>
+  </div>
+
+  <!-- Ausflugsziele in der Nähe -->
+  <p class="section-label">Ausflugsziele in der Umgebung</p>
+  <div class="nearby-grid">
+
+    <div class="nearby-card">
+      <span class="nc-icon">🏰</span>
+      <div>
+        <h4>Schloss Neuschwanstein</h4>
+        <p>Das berühmteste Märchenschloss der Welt.</p>
+        <div class="dist">ca. 50 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">🏙️</span>
+      <div>
+        <h4>Kaufbeuren</h4>
+        <p>Historische Reichsstadt mit Altstadt und Museen.</p>
+        <div class="dist">ca. 10 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">🌊</span>
+      <div>
+        <h4>Forggensee</h4>
+        <p>Größter Stausee Bayerns mit Stränden &amp; Wassersport.</p>
+        <div class="dist">ca. 40 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">🏘️</span>
+      <div>
+        <h4>Augsburg</h4>
+        <p>UNESCO-Welterbe-Stadt mit Fuggerstadt und Dom.</p>
+        <div class="dist">ca. 55 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">⛰️</span>
+      <div>
+        <h4>Zugspitze</h4>
+        <p>Deutschlands höchster Berg mit Panoramablick.</p>
+        <div class="dist">ca. 70 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">🦢</span>
+      <div>
+        <h4>Füssen</h4>
+        <p>Mittelalterliche Altstadt am Fuß der Alpen.</p>
+        <div class="dist">ca. 50 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">🏊</span>
+      <div>
+        <h4>Bannwaldsee</h4>
+        <p>Idyllischer Badesee im Allgäuer Voralpenland.</p>
+        <div class="dist">ca. 45 km</div>
+      </div>
+    </div>
+
+    <div class="nearby-card">
+      <span class="nc-icon">🎭</span>
+      <div>
+        <h4>Landsberg am Lech</h4>
+        <p>Historische Stadtmauer und malerischer Marktplatz.</p>
+        <div class="dist">ca. 35 km</div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  Erstellt mit Liebe fur <span>Buchloe</span> &nbsp;·&nbsp; Ostallgäu, Bayern
+</footer>
+
+</body>
+</html>
